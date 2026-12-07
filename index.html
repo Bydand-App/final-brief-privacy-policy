@@ -1,265 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<title>The Final Brief — Privacy Policy</title>
-
-<!-- Favicons -->
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="apple-touch-icon" href="favicon-192.png">
-
+<title>Bydand: Household Contacts — Privacy Policy</title>
+<link rel="icon" href="favicon-192.png">
 <style>
-    /* Colors: light mode is the original design; dark mode follows the device setting */
+  :root {
+    --bg: #ffffff;
+    --text: #1d232b;
+    --muted: #55606d;
+    --accent: #0b5cad;
+    --rule: #d9dee4;
+    --callout: #eef4fb;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #ffffff;
-        --text: #222222;
-        --body-text: #1a1a1a;
-        --heading: #16302B;
-        --accent: #C9A961;
-        --muted: #666666;
-        --footer-text: #777777;
-        --rule: #dddddd;
-        --box-bg: #f4f1e8;
-        --box-border: #e3dcc6;
-        --link: #16302B;
-        --splash-bg: #ffffff;
-        color-scheme: light;
+      --bg: #12161b;
+      --text: #e6e9ed;
+      --muted: #a2adba;
+      --accent: #7db7ee;
+      --rule: #2b333c;
+      --callout: #19222c;
     }
-
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --bg: #0e1512;
-            --text: #dfe6e2;
-            --body-text: #e4eae6;
-            --heading: #C9A961;
-            --accent: #C9A961;
-            --muted: #9aa9a1;
-            --footer-text: #8fa097;
-            --rule: #29352f;
-            --box-bg: #16201b;
-            --box-border: #29352f;
-            --link: #C9A961;
-            --splash-bg: #0e1512;
-            color-scheme: dark;
-        }
-    }
-
-    /* Splash Screen Styling (unchanged: white, matches the app) */
-    #splash-screen {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background-color: var(--splash-bg);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 9999;
-        transition: opacity 0.8s ease, visibility 0.8s ease;
-        overflow: hidden;
-    }
-
-    #splash-logo {
-        width: 62vw;
-        max-width: 340px;
-        height: auto;
-        object-fit: contain;
-        border-radius: 12%;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        /* Strictly linear forward zoom animation, matched to the 1.4s display time below */
-        animation: smoothForwardZoom 1.4s linear forwards;
-    }
-
-    /* Grows continuously forward without any bounce or contraction */
-    @keyframes smoothForwardZoom {
-        0% {
-            transform: scale(0.65);
-            opacity: 0.3;
-        }
-        100% {
-            transform: scale(1.15);
-            opacity: 1;
-        }
-    }
-
-    #splash-screen.fade-out {
-        opacity: 0;
-        visibility: hidden;
-    }
-
-    /* If JavaScript is switched off, never trap the reader behind the splash */
-    @media (scripting: none) {
-        #splash-screen { display: none; }
-    }
-
-    /* Webpage Content Styling */
-    body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 40px 24px 80px;
-        color: var(--body-text);
-        line-height: 1.6;
-        background: var(--bg);
-    }
-    header {
-        border-bottom: 3px solid var(--heading);
-        padding-bottom: 20px;
-        margin-bottom: 32px;
-    }
-    h1 {
-        color: var(--heading);
-        margin: 0 0 6px;
-        font-size: 1.9rem;
-    }
-    .updated {
-        color: var(--muted);
-        font-size: 0.9rem;
-    }
-    h2 {
-        color: var(--heading);
-        font-size: 1.25rem;
-        margin-top: 36px;
-        border-left: 4px solid var(--accent);
-        padding-left: 12px;
-    }
-    p, li {
-        font-size: 1rem;
-        color: var(--text);
-    }
-    ul {
-        padding-left: 22px;
-    }
-    li { margin-bottom: 4px; }
-    .highlight-box {
-        background: var(--box-bg);
-        border: 1px solid var(--box-border);
-        border-left: 4px solid var(--accent);
-        border-radius: 10px;
-        padding: 18px 20px;
-        margin: 24px 0;
-    }
-    .highlight-box p {
-        margin: 0;
-    }
-    footer {
-        margin-top: 56px;
-        padding-top: 20px;
-        border-top: 1px solid var(--rule);
-        color: var(--footer-text);
-        font-size: 0.85rem;
-    }
-    a { color: var(--link); }
-    a:focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 2px;
-    }
-
-    /* Respect people who prefer less motion: show the splash briefly without the zoom */
-    @media (prefers-reduced-motion: reduce) {
-        #splash-logo { animation: none; }
-        #splash-screen { transition: none; }
-    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+  .logo {
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    margin: 0 0 0.4rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin: 2.4rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+  p, ul { margin: 0.8rem 0; }
+  ul { padding-left: 1.4rem; }
+  li { margin: 0.35rem 0; }
+  .updated { color: var(--muted); margin: 0 0 1.4rem; }
+  .callout {
+    background: var(--callout);
+    border-left: 4px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+  }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  footer { margin-top: 3rem; color: var(--muted); }
 </style>
 </head>
 <body>
+<main>
 
-<!-- Splash Screen Overlay -->
-<div id="splash-screen">
-    <img src="splash-tile.png" alt="The Final Brief Logo" id="splash-logo">
-</div>
+<img class="logo" src="favicon-192.png" alt="Bydand logo">
 
-<header>
-    <h1>The Final Brief — Privacy Policy</h1>
-    <div class="updated">Last updated: October 15, 2026</div>
-</header>
+<h1>Bydand: Household Contacts — Privacy Policy</h1>
+<p class="updated">Last updated: December 7, 2026</p>
 
-<div class="highlight-box">
-    <p><strong>In short: your information stays on your device.</strong> The Final Brief, from Bydand Apps, has no server, no account system, and does not collect, sell, or share your data. There is nowhere for your information to go except the device you typed it into.</p>
+<div class="callout">
+<p><strong>In short: your information stays on your device.</strong> Bydand does not have a server, does not collect your data, and does not share your data with anyone, because there is nowhere for that data to go except the phone you typed it into. The only times the app reaches outside your phone are a few things you choose to tap, listed under “Links, calls, texts, and text scanning” and “Backups and sharing” below.</p>
 </div>
 
 <h2>What information the app handles</h2>
-<p>The Final Brief is a personal organizer for leaving instructions for your family. Depending on how you choose to use it, the app may store information you enter yourself, such as:</p>
+<p>Bydand is a personal organizer for household contacts and essentials. Depending on how you choose to use it, the app may store information you enter yourself, such as:</p>
 <ul>
-    <li>Your name and a letter to your family</li>
-    <li>A Family Handoff Sheet (where your brief is kept, where your backup is, who to call first)</li>
-    <li>Names, roles, phone numbers, and email addresses of people to contact, such as an attorney or executor</li>
-    <li>Where your accounts, loans, and bills are kept (institution names and, if you choose, the last four digits of an account number)</li>
-    <li>Safe deposit box and safe locations, and notes about what is inside</li>
-    <li>Where your will and other legal papers are kept</li>
-    <li>Notes about phone, email, social media, and other online accounts, and what you would like done with them</li>
-    <li>Home and property notes, such as where a spare key is kept</li>
-    <li>Pets and dependents, and who should look after them</li>
-    <li>Heirlooms and keepsakes, who should receive them, and their stories</li>
-    <li>Funeral and memorial wishes</li>
-    <li>The Sealed Envelope, and any other notes you add</li>
+  <li>Household contacts: names, relationships, phone numbers, and email addresses</li>
+  <li>Insurance policy details (home, auto, boat, travel, and pet) and vehicle, home, and pet service details</li>
+  <li>Insurance agent contact details (name, phone number, email address, and website)</li>
+  <li>Utility company accounts and service-shutoff locations</li>
+  <li>School information (school name, grade, teacher, and contact details), if you choose to enter it</li>
+  <li>An optional household name and home address, used only to print on your Household Contact Card</li>
+  <li>Photos you choose to attach (for example, a photo of an insurance card, a shutoff valve, or a utility bill)</li>
+  <li>Notes you add to any of the above</li>
 </ul>
-<p>The app is designed so that you record <strong>where things are, not the secrets themselves</strong>. Please do not enter passwords, PINs, or full account numbers.</p>
 
 <h2>Where this information is stored</h2>
-<p>All information you enter is stored locally on your device only, using your device's own local storage. The Final Brief does not operate a server or cloud database, and none of the information you enter is transmitted anywhere by the app. The app also includes a security setting that prevents it from making network connections, and its fonts and images are built into the app rather than loaded from the internet. If more than one person keeps a brief on the same device, each brief is stored separately on that device and can have its own PIN.</p>
+<p>All information you enter is stored locally on your device only, using your device's own local storage. Bydand does not operate a server or cloud database, and the information you enter is not transmitted by the app, apart from the few features you choose to tap that are described below. The app is also set to opt out of Android's automatic app backup, so its contents are not copied to a cloud backup by the app.</p>
 
-<h2>Permissions</h2>
-<p>The Final Brief does not request access to your location, camera, photos, contacts, or microphone.</p>
+<h2>Camera and photos</h2>
+<p>If you choose to attach a photo, the app opens your phone's own camera or photo picker so you can take or select that photo. It is used only for that purpose. Photos are saved to your device's local storage the same way as any other information in the app. They are never uploaded or transmitted by the app.</p>
 
-<h2>Voice typing</h2>
-<p>The Final Brief does not include its own voice recognition and does not use your microphone. If you speak instead of typing by tapping the microphone on your keyboard, that is handled by your keyboard app under its provider's own privacy practices, and The Final Brief receives only the text that appears.</p>
+<h2>Location</h2>
+<p>Bydand does not request, collect, or use your device's location. The app does not declare any location permission.</p>
 
-<h2>Privacy lock</h2>
-<p>You can set an optional PIN that is requested when the app opens. The PIN keeps casual viewers out of the app. It is a privacy screen and does not by itself encrypt the information stored on your device.</p>
-<p>You may also choose to unlock with your fingerprint or face. That check is performed by your device's own security system, and The Final Brief never receives or stores your fingerprint or face data. Your PIN always remains available as a backup. If you forget your PIN it cannot be recovered.</p>
-
-<h2>Backups, readable copies, and printed copies</h2>
-<p>The Final Brief lets you create:</p>
+<h2>Links, calls, texts, and text scanning</h2>
+<p>A few features reach outside the app, and only when you tap them:</p>
 <ul>
-    <li><strong>A backup file</strong>, which you can restore into the app. You may optionally protect it with a passcode; if you do, the file is encrypted (AES-256) with a key derived from your passcode on your device. We cannot recover a forgotten passcode, and without one the file cannot be opened. A backup file without a passcode is not encrypted.</li>
-    <li><strong>A readable copy</strong>, a plain document that opens in any web browser. It is not encrypted.</li>
-    <li><strong>A printed copy</strong>, produced through your device's print function.</li>
+  <li><strong>Phone, text, and email.</strong> Tapping a phone, text, or email button opens your phone's own dialer, messaging, or email app. “Check In” prepares a text message in your messaging app; nothing is sent until you send it there. Those apps' own privacy practices apply.</li>
+  <li><strong>Maps, websites, and web search.</strong> Tapping a button such as a carrier's website, directions to an address you saved, or a search for a locksmith or pest control company opens your browser, Google Maps, or Google Search with that address or search term. Google's and each website's own privacy practices apply from that point.</li>
 </ul>
-<p>These files are created and stored under your control, for example saved to your device or sent through your phone's own Share menu (such as email, cloud storage, or a messaging app). The Final Brief itself does not send them anywhere. Whether and with whom you share them is entirely up to you, and anyone who receives an unprotected file can read it.</p>
+<p><strong>Text scanning stays on your device.</strong> The text-recognition software and its English language data are built into the app, so scanning a card (for example, a membership card, insurance card, or an agent's business card) works without an internet connection. The photo is read on your device and is not uploaded or transmitted.</p>
+<p>Outside these tap-initiated features, nothing you enter or store in the app is transmitted anywhere.</p>
+
+<h2>App Lock and biometrics</h2>
+<p>If you turn on the optional App Lock, including fingerprint or face unlock, the check is performed by your device's own security system. Bydand never receives or stores your fingerprint or face data.</p>
+
+<h2>Backups and sharing</h2>
+<p>Bydand includes an Export feature that lets you save a backup file of your information, which you can optionally protect with a passcode. You can also save your Household Contact Card as a picture, or print it. These files are created and stored entirely under your control, for example saved to your device or shared through your phone's own Share menu (such as email or text message) if you choose to send one to a family member. Bydand itself does not send these files anywhere; how and whether you share them is entirely up to you.</p>
+<p><strong>Sharing with a house sitter.</strong> The “Share with house sitter” button builds a plain-text summary of only the sections you tick: your household contacts and your utilities and services. Photos, account numbers, insurance details, school information, and Auto Club information are never included. The summary appears on your screen first, and you can edit it before anything is sent. You then send it yourself using your phone's own Share menu, or copy it and paste it into a message. Bydand does not send the summary anywhere, and how and whether you share it is entirely up to you.</p>
+
+<h2>Changes from earlier versions</h2>
+<p>Earlier versions of Bydand (before version 1.4.0) included emergency, medical, and location features. Those features have been removed. When you update, the app deletes any previously saved Medical ID information from your device. If you made an Export backup with an earlier version, any medical information inside that file is ignored when you import it into the current version.</p>
 
 <h2>No ads, no analytics, no tracking</h2>
-<p>The Final Brief does not display advertising, does not use third-party analytics or tracking tools, and does not sell or share information with advertisers or data brokers, because it does not collect information in the first place.</p>
+<p>Bydand does not display advertising, does not use third-party analytics or tracking tools, and does not sell or share information with advertisers or data brokers, because it does not collect information in the first place.</p>
 
 <h2>Third parties</h2>
-<p>The Final Brief does not integrate with third-party services that would receive your information. Any sharing that happens (for example, emailing a backup file) is started by you, using your device's own apps, and is governed by that app's own privacy practices rather than ours. Tapping a phone number or email address inside the app opens your device's phone or email app. The app also contains a few links, such as to this privacy policy and, once available, to our other app on Google Play. Tapping one opens your device's browser or app store, which is governed by its own privacy practices.</p>
-<p>If you use the web version of the app rather than the version installed from an app store, the website's host receives ordinary connection information (such as an IP address) when the page loads, as any website does. Nothing you enter into the app is sent to the host.</p>
+<p>Bydand does not integrate with third-party services that would receive your information, other than the tap-initiated features listed above. Any sharing that happens (for example, sending an exported backup file or a house sitter summary by email or text message) is initiated by you, using your device's own apps, and is governed by that app's own privacy practices rather than Bydand's.</p>
+
+<h2>Deleting your information</h2>
+<p>Because your information is stored only on your device, you can delete it at any time by removing entries inside the app, clearing the app's storage in your phone's settings, or uninstalling the app. The developer holds no copy and cannot delete anything on your behalf.</p>
 
 <h2>Children's privacy</h2>
-<p>The Final Brief is intended for adults organizing their own personal and family affairs. It is not directed at children, and the app does not knowingly collect information from children, since all information is entered locally by the person using the device.</p>
+<p>Bydand is intended for use by adults managing household information for their family. It is not directed at children, and the app does not knowingly collect information from children, since all information is entered locally by the person using the device.</p>
 
-<h2>What this app is not</h2>
-<p>The Final Brief is a personal organizer. It is not a will, trust, or any other legal document, and it does not provide legal, financial, or medical advice. Writing a wish in the app does not make it legally binding, and the app does not replace a will or other legal paper. Please speak with a qualified attorney about your estate plan.</p>
+<h2>Not an emergency service</h2>
+<p>Bydand is a personal organizer. It is not an emergency service and does not contact emergency services. In an emergency, use your phone's dialer to call 911 or your local emergency number.</p>
 
-<h2>Data loss, and your family's access</h2>
-<p>Because your information is stored only on your device and nowhere else, you are responsible for making sure it can be reached when it is needed. If your device is lost, damaged, has its storage cleared, or the app is uninstalled without a backup, readable copy, or printed copy having been made, your information cannot be recovered; the developer has no copy of it and no way to restore it, for you or for anyone else. Your family does not need this app to read a printed copy or a readable copy, and we encourage you to make one and to tell your family where it is.</p>
+<h2>Data loss and your responsibility</h2>
+<p>Because your information is stored only on your device and nowhere else, you are responsible for backing up your own data using the app's Export feature. If your device is lost, damaged, has its storage cleared, or the app is uninstalled without an export having been made, your information cannot be recovered. The developer has no copy of it and no way to restore it.</p>
 
 <h2>Changes to this policy</h2>
-<p>If this privacy policy changes, the updated version will be posted at this same page with a revised "Last updated" date.</p>
+<p>If this privacy policy changes, the updated version will be posted at this same page with a revised “Last updated” date.</p>
 
 <h2>Contact</h2>
-<p>Questions about this privacy policy can be directed to: <strong>bydandapp@gmail.com</strong></p>
+<p>Questions about this privacy policy can be directed to: <a href="mailto:bydandapp@gmail.com"><strong>bydandapp@gmail.com</strong></a></p>
 
 <footer>
-    The Final Brief — from Bydand Apps
+<p>Bydand: Household Contacts</p>
 </footer>
 
-<!-- JavaScript set to 1.4 seconds -->
-<script>
-    function hideSplash() {
-        const splash = document.getElementById('splash-screen');
-        if (splash) {
-            splash.classList.add('fade-out');
-        }
-    }
-
-    setTimeout(hideSplash, 1400);
-</script>
-
+</main>
 </body>
 </html>
